@@ -29,4 +29,16 @@ public class NotificationTaskSender {
 
         sendMessage(task.getChatId(), messageText);
     }
+
+    public void sendNotificationTaskBeforeTime(NotificationTask task,String timeText) {
+        String messageText =
+                "Предварительное напоминание!\n" +
+                        "Через " + timeText + " у вас запланировано:\n" +
+                        task.getMessageText() + "\n" +
+                        "Время задачи: " +
+                        task.getDateTime().format(DateTimeFormatter.ofPattern("dd.MM.yyyy в HH:mm"));
+
+
+        sendMessage(task.getChatId(), messageText);
+    }
 }

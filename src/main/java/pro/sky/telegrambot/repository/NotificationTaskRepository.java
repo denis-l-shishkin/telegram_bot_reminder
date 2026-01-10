@@ -21,5 +21,8 @@ public interface NotificationTaskRepository extends JpaRepository<NotificationTa
     @Query("SELECT n FROM NotificationTask n WHERE DATE(n.dateTime) = CURRENT_DATE ORDER BY n.dateTime")
     List<NotificationTask> findAllForToday();
 
+    @Query("SELECT n FROM NotificationTask n WHERE n.dateTime IN :times")
+    List<NotificationTask> findByDateTimes(@Param("times") List<LocalDateTime> times);
+
 }
 

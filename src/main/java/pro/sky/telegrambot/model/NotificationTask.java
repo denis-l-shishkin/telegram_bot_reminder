@@ -12,17 +12,17 @@ public class NotificationTask {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private long chatId;
+    private Long chatId;
     private String messageText;
     private LocalDateTime dateTime;
 
-    public NotificationTask(long chatId, String messageText, LocalDateTime dateTime) {
+    public NotificationTask(Long chatId, String messageText, LocalDateTime dateTime) {
         this.chatId = chatId;
         this.messageText = messageText;
         this.dateTime = dateTime;
     }
 
-    public NotificationTask(long chatId, String messageText) {
+    public NotificationTask(Long chatId, String messageText) {
         this.chatId = chatId;
         this.messageText = messageText;
     }
@@ -34,7 +34,7 @@ public class NotificationTask {
         return id;
     }
 
-    public long getChatId() {
+    public Long getChatId() {
         return chatId;
     }
 
